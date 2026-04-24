@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy - Smart Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="logo"><div class="logo-icon"><i class="fas fa-hospital"></i></div>Smart Hospital</a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/pages/services.html" class="nav-link">Services</a>
+      <a href="/pages/doctors.html" class="nav-link">Doctors</a>
+      <a href="/pages/pharmacy.html" class="nav-link active">Pharmacy</a>
+      <a href="/pages/contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-auth" id="navAuth">
+      <a href="/pages/login.html" class="btn btn-outline">Login</a>
+      <a href="/pages/login.html" class="btn btn-primary">Register</a>
+    </div>
+    <div class="nav-auth" id="navUser" style="display:none;">
+      <span id="userNameDisplay" style="font-weight:600;"></span>
+      <button onclick="logout()" class="btn btn-danger">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<section class="section" style="background:white;">
+  <div class="container">
+    <h2 class="section-title">Online Pharmacy</h2>
+    <p class="section-subtitle">Order medicines online with home delivery. Upload your prescription for verified orders.</p>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" id="pharmacySearch" placeholder="Search medicines by name or category..." oninput="filterPharmacy()">
+    </div>
+    <div class="card-grid" id="pharmacyGrid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+      <!-- Loaded from API -->
+    </div>
+  </div>
+</section>
+
+<!-- Cart Modal -->
+<div class="modal" id="cartModal">
+  <div class="modal-overlay" onclick="closeCart()"></div>
+  <div class="modal-content">
+    <div class="modal-box">
+      <div class="modal-close" onclick="closeCart()"><i class="fas fa-times"></i></div>
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;">Your Cart</h3>
+      <div id="cartItems" style="max-height:300px;overflow-y:auto;margin-bottom:20px;"></div>
+      <div style="border-top:1px solid #f1f5f9;padding-top:16px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+          <span style="font-weight:700;">Total:</span>
+          <span id="cartTotal" style="font-weight:800;color:#1976d2;font-size:20px;">$0.00</span>
+        </div>
+        <button onclick="openPayment()" class="btn btn-primary" style="width:100%;">Proceed to Payment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal" id="paymentModal">
+  <div class="modal-overlay" onclick="closePayment()"></div>
+  <div class="modal-content">
+    <div class="modal-box">
+      <div class="modal-close" onclick="closePayment()"><i class="fas fa-times"></i></div>
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;">Payment</h3>
+      <div class="payment-card">
+        <div class="label">Total Amount</div>
+        <div class="amount" id="paymentAmount">$0.00</div>
+        <div class="footer"><span>Smart Hospital Pharmacy</span><i class="fab fa-cc-visa" style="font-size:24px;opacity:0.7;"></i></div>
+      </div>
+      <form onsubmit="processPayment(event)">
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" placeholder="1234 5678 9012 3456" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expiry</label>
+            <input type="text" placeholder="MM/YY" required>
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="text" placeholder="123" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Card Holder Name</label>
+          <input type="text" placeholder="John Doe" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fas fa-lock" style="margin-right:8px;"></i>Pay Securely</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">© 2026 Smart Hospital & Pharmacy. All rights reserved.</div>
+  </div>
+</footer>
+
+<div style="position:fixed;bottom:24px;right:24px;z-index:50;">
+  <button class="chatbot-btn" onclick="toggleChatbot()"><i class="fas fa-robot"></i></button>
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      <div style="width:40px;height:40px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;"><i class="fas fa-robot"></i></div>
+      <div><h4>Health Assistant</h4><p>Online - Ready to help</p></div>
+      <div class="chatbot-close" onclick="toggleChatbot()"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="chat-msg bot"><div class="chat-msg-avatar"><i class="fas fa-robot" style="font-size:12px;"></i></div><div class="chat-msg-bubble">Hello! I'm your Health Assistant. How can I help you today?</div></div>
+    </div>
+    <div class="chatbot-quick">
+      <button onclick="quickChat('book appointment')">Book Appointment</button>
+      <button onclick="quickChat('fever symptoms')">Fever</button>
+      <button onclick="quickChat('pharmacy')">Pharmacy</button>
+      <button onclick="quickChat('emergency')" class="danger">Emergency</button>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter')sendChatMessage()">
+      <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><div class="toast-box" id="toastBox"><div class="toast-icon success" id="toastIcon"><i class="fas fa-check-circle"></i></div><div><div class="toast-title" id="toastTitle">Success</div><div class="toast-msg" id="toastMessage">Operation completed</div></div></div></div>
+
+<script src="/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  loadMedicines();
+});
+</script>
+</body>
+</html>

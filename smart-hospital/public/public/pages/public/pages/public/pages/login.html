@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Register - Smart Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #e3f2fd 0%, #f0f4f8 100%); padding: 80px 20px 40px; }
+    .auth-box { background: white; border-radius: 24px; padding: 40px; width: 100%; max-width: 440px; box-shadow: 0 25px 60px rgba(0,0,0,0.1); }
+    .auth-logo { text-align: center; margin-bottom: 24px; }
+    .auth-logo .logo-icon { margin: 0 auto 12px; }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="logo"><div class="logo-icon"><i class="fas fa-hospital"></i></div>Smart Hospital</a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/pages/services.html" class="nav-link">Services</a>
+      <a href="/pages/doctors.html" class="nav-link">Doctors</a>
+      <a href="/pages/pharmacy.html" class="nav-link">Pharmacy</a>
+      <a href="/pages/contact.html" class="nav-link">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="logo-icon" style="width:56px;height:56px;border-radius:16px;"><i class="fas fa-hospital" style="font-size:24px;"></i></div>
+      <div class="logo" style="justify-content:center;">Smart Hospital</div>
+    </div>
+
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tabLogin" onclick="switchAuth('login')">Login</button>
+      <button class="modal-tab" id="tabRegister" onclick="switchAuth('register')">Register</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">Login</button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" onsubmit="handleRegister(event)" style="display:none;">
+      <div class="modal-tabs" style="margin-bottom:16px;">
+        <button type="button" class="modal-tab active" id="regTabPatient" onclick="switchRegTab('patient')">Patient</button>
+        <button type="button" class="modal-tab" id="regTabDoctor" onclick="switchRegTab('doctor')">Doctor</button>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="regName" placeholder="John Doe" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="••••••••" required>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="regConfirm" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;">Register</button>
+    </form>
+
+    <div id="regSuccess" style="display:none;text-align:center;padding:20px 0;">
+      <div style="width:64px;height:64px;background:#e8f5e9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;"><i class="fas fa-check-circle" style="color:#2e7d32;font-size:28px;"></i></div>
+      <h3 style="color:#2e7d32;font-weight:700;margin-bottom:8px;">Registered Successfully!</h3>
+      <p style="color:#64748b;margin-bottom:8px;">Your Patient ID: <span id="generatedId" style="color:#1976d2;font-weight:700;"></span></p>
+      <button onclick="switchAuth('login')" class="btn btn-outline" style="margin-top:8px;">Login Now</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><div class="toast-box" id="toastBox"><div class="toast-icon success" id="toastIcon"><i class="fas fa-check-circle"></i></div><div><div class="toast-title" id="toastTitle">Success</div><div class="toast-msg" id="toastMessage">Operation completed</div></div></div></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

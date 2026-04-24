@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy Dashboard - Smart Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="logo"><div class="logo-icon"><i class="fas fa-hospital"></i></div>Smart Hospital - Pharmacy</a>
+    <div class="nav-auth" id="navUser" style="display:flex;">
+      <span id="userNameDisplay" style="font-weight:600;"></span>
+      <button onclick="logout()" class="btn btn-danger">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="dashboard">
+  <div class="container">
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:28px;font-weight:800;">Pharmacy Management</h1>
+      <p style="color:#94a3b8;">Manage medicine inventory and orders</p>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px;">
+      <div class="stat-box"><div class="number" id="ph-total">0</div><div class="label">Total Medicines</div></div>
+      <div class="stat-box"><div class="number" id="ph-pending" style="color:#ef6c00;">0</div><div class="label">Pending Orders</div></div>
+      <div class="stat-box"><div class="number" id="ph-low" style="color:#c62828;">0</div><div class="label">Low Stock</div></div>
+      <div class="stat-box"><div class="number" id="ph-revenue" style="color:#2e7d32;">$0</div><div class="label">Total Revenue</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div class="dashboard-content">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Medicine Inventory</h3>
+        <div id="pharmInventory" style="max-height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+      <div class="dashboard-content">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Recent Orders</h3>
+        <div id="pharmOrders" style="max-height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><div class="toast-box" id="toastBox"><div class="toast-icon success" id="toastIcon"><i class="fas fa-check-circle"></i></div><div><div class="toast-title" id="toastTitle">Success</div><div class="toast-msg" id="toastMessage">Operation completed</div></div></div></div>
+
+<script src="/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  checkAuth('pharmacy');
+});
+</script>
+</body>
+</html>

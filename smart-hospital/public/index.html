@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Hospital & Pharmacy</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="logo">
+      <div class="logo-icon"><i class="fas fa-hospital"></i></div>
+      Smart Hospital
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link active">Home</a>
+      <a href="/pages/services.html" class="nav-link">Services</a>
+      <a href="/pages/doctors.html" class="nav-link">Doctors</a>
+      <a href="/pages/pharmacy.html" class="nav-link">Pharmacy</a>
+      <a href="/pages/contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-auth" id="navAuth">
+      <a href="/pages/login.html" class="btn btn-outline">Login</a>
+      <a href="/pages/login.html" class="btn btn-primary">Register</a>
+    </div>
+    <div class="nav-auth" id="navUser" style="display:none;">
+      <span id="userNameDisplay" style="font-weight:600;"></span>
+      <button onclick="logout()" class="btn btn-danger">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="badge-tag"><i class="fas fa-shield-alt"></i> Trusted Healthcare Platform</div>
+        <h1 class="hero-title">Your Health,<br><span>Our Priority</span></h1>
+        <p class="hero-text">Experience seamless healthcare with our Smart Hospital & Pharmacy Management System. Book appointments, consult doctors online, get digital prescriptions, and order medicines — all in one place powered by MongoDB.</p>
+        <div class="hero-buttons">
+          <a href="/pages/login.html" class="btn btn-primary" style="padding:16px 32px;"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+          <a href="/pages/pharmacy.html" class="btn btn-outline" style="padding:16px 32px;"><i class="fas fa-pills"></i> Visit Pharmacy</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-number">50+</div><div class="stat-label">Expert Doctors</div></div>
+          <div><div class="stat-number">10k+</div><div class="stat-label">Patients Served</div></div>
+          <div><div class="stat-number">24/7</div><div class="stat-label">Chatbot Support</div></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=600&fit=crop" alt="Hospital">
+        <div class="hero-float">
+          <div class="hero-float-icon"><i class="fas fa-check-circle"></i></div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">Appointment Booked</div>
+            <div style="font-size:12px;color:#94a3b8;">Dr. Sharma - Today 10:00 AM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Preview -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">Comprehensive healthcare services designed to make your medical journey smooth and hassle-free.</p>
+    <div class="card-grid">
+      <div class="card" onclick="location.href='/pages/login.html'">
+        <div class="card-icon"><i class="fas fa-user-plus"></i></div>
+        <h3>Patient Registration</h3>
+        <p>Quick registration with unique Patient ID stored in MongoDB database.</p>
+      </div>
+      <div class="card" onclick="location.href='/pages/login.html'">
+        <div class="card-icon"><i class="fas fa-calendar-alt"></i></div>
+        <h3>Online Appointments</h3>
+        <p>Book appointments with top doctors via RESTful APIs.</p>
+      </div>
+      <div class="card" onclick="location.href='/pages/login.html'">
+        <div class="card-icon"><i class="fas fa-file-prescription"></i></div>
+        <h3>Digital Prescriptions</h3>
+        <p>Receive and download prescriptions instantly after consultation.</p>
+      </div>
+      <div class="card" onclick="toggleChatbot()">
+        <div class="card-icon"><i class="fas fa-robot"></i></div>
+        <h3>AI Chatbot</h3>
+        <p>24/7 chatbot assistance for health queries and navigation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:16px;"><div class="logo-icon"><i class="fas fa-hospital"></i></div>Smart Hospital</div>
+        <p>Web-based Hospital & Pharmacy Management System with MongoDB Atlas, Chatbot, and Analytics.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="/">Home</a></p>
+        <p><a href="/pages/services.html">Services</a></p>
+        <p><a href="/pages/doctors.html">Doctors</a></p>
+        <p><a href="/pages/pharmacy.html">Pharmacy</a></p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <p>Online Consultation</p>
+        <p>Appointment Booking</p>
+        <p>Digital Prescriptions</p>
+        <p>Medicine Delivery</p>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Smart Hospital & Pharmacy. All rights reserved. | JAAFR Research Journal</div>
+  </div>
+</footer>
+
+<!-- Chatbot -->
+<div style="position:fixed;bottom:24px;right:24px;z-index:50;">
+  <button class="chatbot-btn" onclick="toggleChatbot()"><i class="fas fa-robot"></i></button>
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      <div class="chatbot-header" style="padding:0;background:none;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;"><i class="fas fa-robot"></i></div>
+        <div>
+          <h4>Health Assistant</h4>
+          <p>Online - Ready to help</p>
+        </div>
+      </div>
+      <div class="chatbot-close" onclick="toggleChatbot()"><i class="fas fa-times"></i></div>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="chat-msg-avatar"><i class="fas fa-robot" style="font-size:12px;"></i></div>
+        <div class="chat-msg-bubble">Hello! I'm your Health Assistant. How can I help you today?</div>
+      </div>
+    </div>
+    <div class="chatbot-quick">
+      <button onclick="quickChat('book appointment')">Book Appointment</button>
+      <button onclick="quickChat('fever symptoms')">Fever</button>
+      <button onclick="quickChat('pharmacy')">Pharmacy</button>
+      <button onclick="quickChat('emergency')" class="danger">Emergency</button>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter')sendChatMessage()">
+      <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <div class="toast-box" id="toastBox">
+    <div class="toast-icon success" id="toastIcon"><i class="fas fa-check-circle"></i></div>
+    <div>
+      <div class="toast-title" id="toastTitle">Success</div>
+      <div class="toast-msg" id="toastMessage">Operation completed</div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

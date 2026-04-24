@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Smart Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="logo"><div class="logo-icon"><i class="fas fa-hospital"></i></div>Smart Hospital - Admin</a>
+    <div class="nav-auth" id="navUser" style="display:flex;">
+      <span id="userNameDisplay" style="font-weight:600;"></span>
+      <button onclick="logout()" class="btn btn-danger">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="dashboard">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+      <div>
+        <h1 style="font-size:28px;font-weight:800;">Smart Hospital - Admin</h1>
+        <p style="color:#94a3b8;">Monitor hospital activities and analytics</p>
+      </div>
+      <button onclick="clearAllData()" class="btn btn-danger"><i class="fas fa-trash-alt" style="margin-right:8px;"></i>Clear Data</button>
+    </div>
+
+    <!-- Stats Row 1 -->
+    <div class="stats-grid" style="grid-template-columns:repeat(6,1fr);margin-bottom:16px;">
+      <div class="stat-box"><div class="number" id="st-patients">0</div><div class="label">Total Patients</div></div>
+      <div class="stat-box"><div class="number" id="st-apps">0</div><div class="label">Total Appointments</div></div>
+      <div class="stat-box"><div class="number" id="st-guest" style="color:#ef6c00;">0</div><div class="label">Guest Apps</div></div>
+      <div class="stat-box"><div class="number" id="st-online" style="color:#2e7d32;">0</div><div class="label">Online</div></div>
+      <div class="stat-box"><div class="number" id="st-offline" style="color:#64748b;">0</div><div class="label">Offline</div></div>
+      <div class="stat-box"><div class="number" id="st-orders" style="color:#00acc1;">0</div><div class="label">Pharmacy Orders</div></div>
+    </div>
+
+    <!-- Stats Row 2 -->
+    <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:24px;">
+      <div class="stat-box"><div class="number" id="st-completed" style="color:#2e7d32;">0</div><div class="label">Completed</div></div>
+      <div class="stat-box"><div class="number" id="st-pending" style="color:#ef6c00;">0</div><div class="label">Pending</div></div>
+      <div class="stat-box"><div class="number" id="st-visited">0</div><div class="label">Patients Visited</div></div>
+    </div>
+
+    <!-- Filter -->
+    <div class="dashboard-content" style="margin-bottom:24px;">
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Filter Appointments by Date</h3>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;">
+        <div class="form-group" style="margin:0;">
+          <label>From</label>
+          <input type="date" id="filterFrom">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label>To</label>
+          <input type="date" id="filterTo">
+        </div>
+        <button onclick="applyFilter()" class="btn btn-primary">Apply</button>
+        <button onclick="resetFilter()" class="btn btn-outline">Reset</button>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
+      <div class="dashboard-content">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Appointments by Mode</h3>
+        <canvas id="modeChart" height="200"></canvas>
+      </div>
+      <div class="dashboard-content">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Appointments Trend</h3>
+        <canvas id="trendChart" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- All Appointments -->
+    <div class="dashboard-content" style="margin-bottom:24px;">
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">All Appointments</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>User</th><th>ID</th><th>Issue</th><th>Date</th><th>Mode</th><th>Status</th></tr>
+          </thead>
+          <tbody id="adminTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Appointments -->
+    <div class="dashboard-content">
+      <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Recent Appointments</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr style="background:#f8fafc;"><th>PID</th><th>Name</th><th>Date</th><th>Issue</th><th>Time</th></tr>
+          </thead>
+          <tbody id="recentTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><div class="toast-box" id="toastBox"><div class="toast-icon success" id="toastIcon"><i class="fas fa-check-circle"></i></div><div><div class="toast-title" id="toastTitle">Success</div><div class="toast-msg" id="toastMessage">Operation completed</div></div></div></div>
+
+<script src="/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  checkAuth('admin');
+});
+</script>
+</body>
+</html>
